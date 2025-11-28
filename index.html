@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoffeDay - Уютная кофейня</title>
+    <link rel="stylesheet" href="./CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Подключаем Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Nunito:wght@400;600;700&family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&family=Inter:wght@400;600&family=Lora:wght@600&family=Cormorant+Garamond:wght@600&family=Source+Serif+Pro:wght@400;600&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+</head>
+
+<body data-time-theme="auto" data-mood-theme="neutral" data-dark-theme="false">
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">
+                <i class="fas fa-coffee"></i>
+                <span>CoffeDay</span>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Главная</a></li>
+                <li><a href="#about" class="nav-link">О нас</a></li>
+                <li><a href="#menu" class="nav-link">Меню</a></li>
+                <li><a href="#gallery" class="nav-link">Галерея</a></li>
+                <li><a href="#reviews" class="nav-link">Отзывы</a></li>
+                <li><a href="#contacts" class="nav-link">Контакты</a></li>
+            </ul>
+            
+            <div class="theme-controls">
+                <!-- Блок времени -->
+                <div class="time-themes">
+                    <button class="theme-btn" id="timeThemeBtn" title="Темы по времени">
+                        <i class="fas fa-clock"></i>
+                    </button>
+                    <div class="theme-dropdown">
+                        <button class="theme-option" data-time="auto">Авто</button>
+                        <button class="theme-option" data-time="morning">Утро</button>
+                        <button class="theme-option" data-time="day">День</button>
+                        <button class="theme-option" data-time="evening">Вечер</button>
+                        <button class="theme-option" data-time="night">Ночь</button>
+                    </div>
+                </div>
+                
+                <!-- Темы настроения -->
+                <div class="mood-themes">
+                    <button class="theme-btn" id="moodThemeBtn" title="Темы по настроению">
+                        <i class="fas fa-smile"></i>
+                    </button>
+                    <div class="theme-dropdown">
+                        <button class="theme-option" data-mood="positive">Позитив</button>
+                        <button class="theme-option" data-mood="neutral">Нейтрально</button>
+                        <button class="theme-option" data-mood="melancholy">Меланхолия</button>
+                    </div>
+                </div>
+                
+                <!-- Темная тема -->
+                <button class="theme-btn" id="darkThemeBtn" title="Темная тема">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Главная секция -->
+    <section id="home" class="hero">
+        <div class="hero-content container">
+            <div class="theme-indicators">
+                <div class="time-indicator">
+                    <span id="currentTimeTheme">Авто</span>
+                    <i class="fas fa-clock" id="timeIcon"></i>
+                </div>
+                <div class="mood-indicator">
+                    <span id="currentMoodTheme">Нейтрально</span>
+                    <i class="fas fa-meh" id="moodIcon"></i>
+                </div>
+            </div>
+            <h1 class="hero-title">Добро пожаловать в CoffeDay</h1>
+            <p class="hero-subtitle" id="moodSubtitle">Место, где рождаются лучшие кофейные традиции</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="bookTableBtn">Забронировать столик</button>
+                <button class="btn btn-secondary" id="viewMenuBtn">Смотреть меню</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="time-background" id="timeBackground">
+                <div class="mood-overlay" id="moodOverlay"></div>
+                <!-- Обновленная фотография интерьера кофейни -->
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                     alt="Уютный интерьер кофейни Кофидей" 
+                     class="hero-bg-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно бронирования -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Бронирование столика</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="booking-form" id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя *</label>
+                        <input type="text" id="name" name="name" required placeholder="Введите ваше имя">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Дата *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time">Время *</label>
+                            <input type="time" id="time" name="time" required min="08:00" max="23:00">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="guests">Количество гостей *</label>
+                        <select id="guests" name="guests" required>
+                            <option value="">Выберите количество</option>
+                            <option value="1">1 человек</option>
+                            <option value="2">2 человека</option>
+                            <option value="3">3 человека</option>
+                            <option value="4">4 человека</option>
+                            <option value="5">5 человек</option>
+                            <option value="6">6 человек</option>
+                            <option value="7">7+ человек</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specialRequests">Особые пожелания</label>
+                        <textarea id="specialRequests" name="specialRequests" rows="3" placeholder="Например: столик у окна, детский стульчик..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Забронировать</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомление об успешном бронировании -->
+    <div class="booking-success" id="bookingSuccess">
+        <i class="fas fa-check-circle"></i>
+        <div class="booking-success-content">
+            <h4>Столик забронирован!</h4>
+            <p id="successMessage">Ждем вас в ближайшее время</p>
+        </div>
+    </div>
+
+    <!-- О нас -->
+    <section id="about" class="about section">
+        <div class="container">
+            <h2 class="section-title">О нашей кофейне</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Мы открыли свои двери в 2010 году с целью создать уютное место, где каждый может насладиться идеальной чашкой кофе.</p>
+                    <p>Наши бариста проходят специальное обучение и используют только отборные сорта кофе из Эфиопии, Колумбии и Бразилии.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-coffee"></i>
+                            <h3>Свежий кофе</h3>
+                            <p>Обжариваем зерна ежедневно</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-heart"></i>
+                            <h3>С любовью</h3>
+                            <p>Готовим с душой для наших гостей</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-award"></i>
+                            <h3>Высшее качество</h3>
+                            <p>Только премиальные ингредиенты</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2047&q=80" alt="Интерьер кофейни Кофидей">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Меню -->
+    <section id="menu" class="menu section">
+        <div class="container">
+            <h2 class="section-title">Наше меню</h2>
+            
+            <!-- Специальное меню по времени суток -->
+            <div class="special-menu" id="specialMenu">
+                <div class="special-header">
+                    <h3 class="special-title">☀️ Утреннее меню</h3>
+                    <p class="special-subtitle">Идеально для начала дня</p>
+                </div>
+                <div class="special-items">
+                    <!-- Динамически заполняется JavaScript -->
+                </div>
+            </div>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="coffee">Кофе</button>
+                <button class="category-btn" data-category="tea">Чай</button>
+                <button class="category-btn" data-category="desserts">Десерты</button>
+            </div>
+            
+            <div class="menu-items">
+                <!-- Кофе -->
+                <div class="menu-category active" id="coffee">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Эспрессо</h3>
+                            <p>Классический крепкий кофе</p>
+                        </div>
+                        <span class="price">180 ₽</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Латте</h3>
+                            <p>Кофе с молоком и нежной пенкой</p>
+                        </div>
+                        <span class="price">250 ₽</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Капучино</h3>
+                            <p>Идеальный баланс кофе и молока</p>
+                        </div>
+                        <span class="price">230 ₽</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Американо</h3>
+                            <p>Черный кофе с горячей водой</p>
+                        </div>
+                        <span class="price">200 ₽</span>
+                    </div>
+                </div>
+                
+                <!-- Чай -->
+                <div class="menu-category" id="tea">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Черный чай</h3>
+                            <p>Классический английский breakfast</p>
+                        </div>
+                        <span class="price">150 ₽</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Зеленый чай</h3>
+                            <p>Нежный японский сенча</p>
+                        </div>
+                        <span class="price">160 ₽</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Травяной сбор</h3>
+                            <p>Ромашка, мята, мелисса</p>
+                        </div>
+                        <span class="price">170 ₽</span>
+                    </div>
+                </div>
+                
+                <!-- Десерты -->
+                <div class="menu-category" id="desserts">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Тирамису</h3>
+                            <p>Классический итальянский десерт</p>
+                        </div>
+                        <span class="price">320 ₽</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Чизкейк</h3>
+                            <p>Нежный Нью-Йорк стиль</p>
+                        </div>
+                        <span class="price">280 ₽</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Круассан</h3>
+                            <p>Свежая выпечка с шоколадом</p>
+                        </div>
+                        <span class="price">120 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery" class="gallery section">
+        <div class="container">
+            <h2 class="section-title">Наша галерея</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Свежесваренный кофе">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Уютный интерьер кофейни">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" alt="Вкусные десерты">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Профессиональный бариста за работой">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews" class="reviews section">
+        <div class="container">
+            <h2 class="section-title">Отзывы наших гостей</h2>
+            <div class="reviews-slider">
+                <div class="review active">
+                    <div class="review-content">
+                        <p>"Лучший кофе в городе! Атмосфера просто волшебная, обязательно вернусь снова."</p>
+                        <div class="review-author">
+                            <span>Анна Петрова</span>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review">
+                    <div class="review-content">
+                        <p>"Обожаю их капучино и тирамису. Персонал очень внимательный и дружелюбный."</p>
+                        <div class="review-author">
+                            <span>Иван Сидоров</span>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review">
+                    <div class="review-content">
+                        <p>"Идеальное место для работы и встреч с друзьями. Wi-Fi отличный, кофе божественный!"</p>
+                        <div class="review-author">
+                            <span>Мария Козлова</span>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <button class="slider-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="contacts section">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contacts-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Адрес</h3>
+                            <p>ул. Кофейная, 15, Москва</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Телефон</h3>
+                            <p>+7 (999) 123-45-67</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Время работы</h3>
+                            <p>Пн-Вс: 8:00 - 23:00</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@kofidey.ru</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Свяжитесь с нами</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="email" placeholder="Ваш email" required>
+                        <textarea placeholder="Ваше сообщение" rows="5" required></textarea>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Кофидей</h3>
+                    <p>Лучшая кофейня в вашем городе. Мы создаем уютную атмосферу и готовим самый вкусный кофе.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#menu">Меню</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Часы работы</h3>
+                    <p>Понедельник - Воскресенье</p>
+                    <p>8:00 - 23:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CoffeDay. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
